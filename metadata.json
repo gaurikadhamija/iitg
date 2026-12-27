@@ -1,0 +1,6 @@
+{
+  "name": "Spend It Right",
+  "description": "AI-native Instagram creator campaign planning platform coordinating Trend Scout, Influencer Intel, and Campaign Auditor with calibrated predictions and transparent decision reasoning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

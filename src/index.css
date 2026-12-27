@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary Brand Palette — Exact Pinterest Blush-Lavender Specification */
+  --color-blush-bg: #f7f0f7;
+  --color-porcelain: #fdfbfd;
+  --color-plum: #321b48;
+  --color-plum-deep: #261238;
+  --color-slate-muted: #71677a;
+  --color-lavender: #b99ae9;
+  --color-lavender-deep: #805cb8;
+  --color-rose: #efa5cb;
+  --color-rose-deep: #b84c88;
+  --color-coral: #f2b7a7;
+  --color-coral-deep: #a4513c;
+  --color-lilac-mist: #e9ddf1;
+  --color-lilac-soft: #f2ebf7;
+  --color-sage: #ddede5;
+  --color-sage-ink: #245c44;
+  --color-border-soft: #e3d8eb;
+
+  /* Typography */
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Soft Diffused Editorial Shadows */
+  --shadow-soft: 0 10px 30px -14px rgba(50, 27, 72, 0.1), 0 2px 10px -4px rgba(185, 154, 233, 0.14);
+  --shadow-elevated: 0 22px 54px -22px rgba(50, 27, 72, 0.18), 0 6px 18px -6px rgba(239, 165, 203, 0.16);
+  --shadow-plum-btn: 0 10px 24px -10px rgba(50, 27, 72, 0.45);
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-body);
+  background-color: #f7f0f7;
+  color: #321b48;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f7f0f7;
+  color: #321b48;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Surface helpers for unified warm porcelain depth */
+.surface-porcelain {
+  background-color: #fdfbfd;
+  border: 1px solid #e3d8eb;
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-mist {
+  background-color: #f2ebf7;
+  border: 1px solid #e3d8eb;
+}
+
+/* Slow, calming ambient motion (compositor-only) */
+@keyframes drift-lavender {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, 3vh, 0) scale(1.07);
+  }
+}
+
+@keyframes drift-rose {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3.5vw, 4vh, 0) scale(1.08);
+  }
+}
+
+@keyframes drift-coral {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5vw, -3vh, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-mote {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(0, -16px, 0);
+    opacity: 0.56;
+  }
+}
+
+/* Subtle radar sweep for Trend Scout */
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Subtle validation scan ring for Campaign Auditor */
+@keyframes audit-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30%, 70% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.ambient-blob-lavender {
+  animation: drift-lavender 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-blob-rose {
+  animation: drift-rose 31s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-blob-coral {
+  animation: drift-coral 29s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-mote {
+  animation: ambient-mote var(--dur, 14s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.radar-spin {
+  animation: radar-sweep 11s linear infinite;
+  transform-origin: center;
+}
+
+.audit-scan-beam {
+  animation: audit-scan 5.5s ease-in-out infinite;
+}
+
+/* Subtle background architectural dot matrix */
+.bg-subtle-dots {
+  background-image: radial-gradient(rgba(113, 103, 122, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-blob-lavender,
+  .ambient-blob-rose,
+  .ambient-blob-coral,
+  .ambient-mote,
+  .radar-spin,
+  .audit-scan-beam {
+    animation: none !important;
+  }
+}
+
+/* Refined scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6c5e4;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b99ae9;
+}
+
+:focus-visible {
+  outline: 2px solid #b99ae9;
+  outline-offset: 2px;
+}
